@@ -1,0 +1,18 @@
+# Example claims for pending-claim-reverifier (shape documentation).
+# The CLI reads a JSON list (see README Usage); this file shows the
+# same records in YAML form. NEVER commit a real claims file: the check
+# commands below are placeholders using only echo. Do not put real
+# account names, host names, credentials, or internal addresses in
+# any committed file.
+#
+# Each claim: id, title, check (a shell command that exits 0 when the
+# item is actually closed), expect (optional substring that must appear
+# in stdout for the item to count as closed).
+claims:
+  - id: example-1
+    title: "Example: a service that is already back"
+    check: "echo SERVICE_OK"
+    expect: "SERVICE_OK"
+  - id: example-2
+    title: "Example: a task with no check command yet"
+    check: ""
